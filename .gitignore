@@ -1,0 +1,5 @@
+# Generated boards and Python caches only.
+# NOTE: /.kiro is intentionally NOT ignored — Kiroween requires it committed.
+out/
+__pycache__/
+*.pyc

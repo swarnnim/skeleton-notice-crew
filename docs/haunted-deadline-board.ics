@@ -1,0 +1,116 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skeleton Notice Crew//Kiroween 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Haunted Deadline Board
+BEGIN:VEVENT
+UID:9e79026c2ff68876@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261201T200000Z
+DTEND:20261201T203000Z
+SUMMARY:Kiroween free credits — request closes tonight
+DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
+ t build time before the deadline.\nSource: Devpost\nCategory: hackathon\nU
+ rgency: critical (THE CLOCK STRIKES MIDNIGHT)\nDeadline as written: 1 Dec 
+ 12:00 PM PT\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kirow
+ een 2026)
+CATEGORIES:hackathon
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:48b42d3a9dcbd49b@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261203T182900Z
+DTEND:20261203T185900Z
+SUMMARY:Data Structures lab report submission
+DESCRIPTION:Next action: Open the brief\, draft the outline\, and finish a 
+ first version before polishing.\nSource: Department notice board\nCategory
+ : assignment\nUrgency: urgent (SOMETHING IS SCRATCHING AT THE DOOR)\nDeadl
+ ine as written: 3 Dec 2026\, 11:59 PM IST\nBoard: Haunted Deadline Board 
+ — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:assignment
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:59e16bf3e47b1f23@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261204T182900Z
+DTEND:20261204T185900Z
+SUMMARY:Groww SIP due — Nippon India Silver ETF
+DESCRIPTION:Next action: Pay through the official portal and save the recei
+ pt screenshot.\nSource: Groww\nCategory: fee\nUrgency: soon (A COLD DRAFT 
+ APPROACHES)\nDeadline as written: 4 Dec.\nBoard: Haunted Deadline Board 
+ — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:fee
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8746a69943e87ec9@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261204T220000Z
+DTEND:20261204T223000Z
+SUMMARY:Kiroween 2026 hackathon submission deadline
+DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
+ t build time before the deadline.\nSource: Devpost\nCategory: hackathon\nU
+ rgency: soon (A COLD DRAFT APPROACHES)\nDeadline as written: 4 Dec 2026 at
+  2:00 PM PT\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kirow
+ een 2026)
+CATEGORIES:hackathon
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:52606410f8fd0fb3@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261206T182500Z
+DTEND:20261206T185500Z
+SUMMARY:Innodata AI Hackathon — prototype submission
+DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
+ t build time before the deadline.\nSource: Hack2Skill\nCategory: hackathon
+ \nUrgency: soon (A COLD DRAFT APPROACHES)\nDeadline as written: 6 Dec\, 11
+ :55 PM IST\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kirowe
+ en 2026)
+CATEGORIES:hackathon
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:39d4c4b130cc76da@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261206T182900Z
+DTEND:20261206T185900Z
+SUMMARY:Homingo Hack Days hackathon — submission window
+DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
+ t build time before the deadline.\nSource: Homingo\nCategory: hackathon\nU
+ rgency: soon (A COLD DRAFT APPROACHES)\nDeadline as written: 6 Dec 23:59 I
+ ST\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:hackathon
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:56952955971fc807@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261208T182900Z
+DTEND:20261208T185900Z
+SUMMARY:End-semester exam timetable released
+DESCRIPTION:Next action: Block revision time today\; list topics and start 
+ with the weakest one.\nSource: Examination cell\nCategory: exam\nUrgency: 
+ later (RESTING IN THE CRYPT)\nDeadline as written: 8 Dec 2026\nBoard: Haun
+ ted Deadline Board — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:exam
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c3a9fbbf083d757f@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261220T182900Z
+DTEND:20261220T185900Z
+SUMMARY:AWS Student AI Bootcamp registration
+DESCRIPTION:Next action: Complete the registration form now — do not leav
+ e eligibility fields for later.\nSource: Unstop listing\nCategory: registr
+ ation\nUrgency: later (RESTING IN THE CRYPT)\nDeadline as written: 20 Dec 
+ 2026\, 23:59 IST\nBoard: Haunted Deadline Board — Skeleton Notice Crew (
+ Kiroween 2026)
+CATEGORIES:registration
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

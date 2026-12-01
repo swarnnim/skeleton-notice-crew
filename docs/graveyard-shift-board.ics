@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skeleton Notice Crew//Kiroween 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Graveyard Shift Board
+BEGIN:VEVENT
+UID:85aa52f7eb1dec00@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261202T182900Z
+DTEND:20261202T185900Z
+SUMMARY:Volunteer roster for the winter fest
+DESCRIPTION:Next action: Confirm who is on duty and message the backup volu
+ nteer today.\nSource: Fest crew lead\nCategory: shift\nUrgency: urgent (TH
+ E MOON IS RISING)\nDeadline as written: tomorrow\nBoard: Graveyard Shift B
+ oard — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:shift
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0718b09d0f166a56@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261204T182900Z
+DTEND:20261204T185900Z
+SUMMARY:RSVP headcount for the alumni talk
+DESCRIPTION:Next action: Send the RSVP reminder and freeze the headcount.\n
+ Source: Events team\nCategory: rsvp\nUrgency: soon (FOG ON THE HORIZON)\nD
+ eadline as written: in 3 days\nBoard: Graveyard Shift Board — Skeleton N
+ otice Crew (Kiroween 2026)
+CATEGORIES:rsvp
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2d80848c3effb94d@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261205T182900Z
+DTEND:20261205T185900Z
+SUMMARY:Auditorium venue hold expires soon
+DESCRIPTION:Next action: Confirm the venue hold in writing and note the ent
+ ry time.\nSource: Campus facilities\nCategory: venue\nUrgency: soon (FOG O
+ N THE HORIZON)\nDeadline as written: 5 Dec 2026\nBoard: Graveyard Shift Bo
+ ard — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:venue
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e9746da605bc7042@skeleton-notice-crew
+DTSTAMP:20261201T153000Z
+DTSTART:20261206T182900Z
+DTEND:20261206T185900Z
+SUMMARY:Projector and sound equipment reservation
+DESCRIPTION:Next action: Reserve the gear\, test it once\, and pack cables 
+ the night before.\nSource: AV room\nCategory: equipment\nUrgency: soon (FO
+ G ON THE HORIZON)\nDeadline as written: 06/12/2026\nBoard: Graveyard Shift
+  Board — Skeleton Notice Crew (Kiroween 2026)
+CATEGORIES:equipment
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

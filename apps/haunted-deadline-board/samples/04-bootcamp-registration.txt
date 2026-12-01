@@ -1,0 +1,5 @@
+AWS Student AI Bootcamp registration
+Source: Unstop listing
+
+Registration closes 20 Dec 2026, 23:59 IST. Sessions cover Kiro spec-driven
+development, RAG assistants and Strands Agents. Free for students.

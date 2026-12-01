@@ -1,0 +1,5 @@
+Subject: Kiroween 2026 hackathon submission deadline
+From: Devpost
+
+Build something wicked. This hackathon's submission deadline is 4 Dec 2026 at 2:00 PM PT.
+Your public GitHub repo, demo video and Kiro write-up must all be in before then.
