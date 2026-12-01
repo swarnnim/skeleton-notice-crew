@@ -1,7 +1,7 @@
 # Devpost submission draft — Skeleton Notice Crew (Kiroween 2026)
 
 > **How to use this file:** paste each block below into the matching
-> Devpost field. Replace `{{REPO_URL}}`, `{{PAGES_URL}}` and
+> Devpost field. Replace `https://github.com/swarnnim/skeleton-notice-crew`, `https://swarnnim.github.io/skeleton-notice-crew/` and
 > `{{VIDEO_URL}}` with the real links at submission time. One block in
 > "How I built it" is marked **[UPDATE AFTER KIRO IDE SESSION]** — swap
 > in the bracketed sentences only after Sam's in-IDE Kiro session has
@@ -348,9 +348,9 @@ MIT License
 
 ## Links
 
-- **Public GitHub repository:** {{REPO_URL}}
+- **Public GitHub repository:** https://github.com/swarnnim/skeleton-notice-crew
 - **Working app (both boards + `.ics` downloads, no login):**
-  {{PAGES_URL}}
+  https://swarnnim.github.io/skeleton-notice-crew/
 - **Demo video (< 3:00, public):** {{VIDEO_URL}}
 
 Run it locally with no dependencies beyond Python 3.11+:
@@ -412,7 +412,7 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
       present; verify from a clean clone that `python3 demo.py` and
       `PYTHONPATH=skeleton python3 -m unittest discover -s tests -v`
       both work (73 tests green).
-- [ ] Fill in `{{REPO_URL}}` above with the real repo URL.
+- [ ] Fill in `https://github.com/swarnnim/skeleton-notice-crew` above with the real repo URL.
 
 ### 3. GitHub Pages (working-app URL)
 
@@ -425,7 +425,7 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
 - [ ] Verify **signed out** (private/incognito window): open both
       boards, download both `.ics` files, import one `.ics` into a
       calendar app and confirm events land at the right IST times.
-- [ ] Fill in `{{PAGES_URL}}` above.
+- [ ] Fill in `https://swarnnim.github.io/skeleton-notice-crew/` above.
 
 ### 4. Demo video
 
