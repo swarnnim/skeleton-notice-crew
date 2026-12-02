@@ -18,6 +18,10 @@ class Notice:
     spooky_tag: str
     excerpt: str = ""
     deadline_text: str = ""  # the raw text the deadline was parsed from
+    # Secondary deadlines found in the same notice (REQ-2.9):
+    # (deadline in IST, raw matched text), chronological. Surfaced on
+    # the card as "Also in this notice" instead of silently dropped.
+    other_dates: list[tuple[datetime, str]] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -25,6 +29,10 @@ class Notice:
             "source": self.source,
             "deadline_ist": self.deadline.isoformat() if self.deadline else None,
             "deadline_text": self.deadline_text,
+            "other_dates": [
+                {"deadline_ist": dt.isoformat(), "deadline_text": raw}
+                for dt, raw in self.other_dates
+            ],
             "category": self.category,
             "urgency": self.urgency,
             "spooky_tag": self.spooky_tag,

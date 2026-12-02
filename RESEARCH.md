@@ -13,7 +13,7 @@ confirmed on an official page is labelled **UNVERIFIED**.
   the submission period. (This prep pack was built 1 Dec, inside the
   window.)
 - Teams of up to 3; solo entry is fine. India is eligible (secondary
-  summary; the official rules list excluded territories — Sam is in
+  summary; the official rules list excluded territories — Swarnnim is in
   India, not excluded).
 - Source: https://kiroween.devpost.com/?ref_content=online-hackathons&ref_feature=challenge&ref_medium=artificial-intelligence-channel
 
@@ -34,12 +34,12 @@ confirmed on an official page is labelled **UNVERIFIED**.
 - **Best Student Project (per category): $1,500 + 1-year Kiro Pro Max.**
   All team members must be students at a recognised institution; per
   member: LinkedIn profile, student email, year + degree, school name;
-  proof of enrollment may be requested. ← Sam is eligible solo; this is
+  proof of enrollment may be requested. ← Swarnnim is eligible solo; this is
   a second, realistic prize lane inside Skeleton Crew.
 - Best Startup Project $10,000 (founder confirmation + LinkedIn +
-  startup website — not Sam's lane).
+  startup website — not Swarnnim's lane).
 - Best Ghost of Kiroween Past $2,000 (must have registered for
-  Kiroween 2025 — **UNVERIFIED** for Sam; do not claim without evidence).
+  Kiroween 2025 — **UNVERIFIED** for Swarnnim; do not claim without evidence).
 - Best Kiro Crew App $1,000 · Best Demo $1,000 (all eligible submissions
   considered).
 - Bonus Blog Prize: 2,000 Kiro credits × 100 winners (public blog post
@@ -120,7 +120,7 @@ official page text read — **UNVERIFIED**; treat all five as load-bearing.
 ## Open items to verify in the build session
 
 - Kiro hook file schema in the installed Kiro version (**UNVERIFIED**).
-- Whether Sam registered for Kiroween 2025 (Ghost of Kiroween Past) —
+- Whether Swarnnim registered for Kiroween 2025 (Ghost of Kiroween Past) —
   **UNVERIFIED**, do not claim.
 - Student-prize proof format if requested (enrollment proof) — prepare
   PDEU student details; exact document **UNVERIFIED**.

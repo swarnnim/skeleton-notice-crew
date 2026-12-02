@@ -7,7 +7,7 @@ and **Graveyard Shift Board** (club/event crews). Also opt into **Best
 Student Project: Skeleton Crew** ($1,500 + 1-year Kiro Pro Max) and Best
 Demo (automatic), plus the Bonus Blog Prize if time allows.
 
-## Why this wins for Sam, solo, by 5 Dec 03:30 IST
+## Why this wins for Swarnnim, solo, by 5 Dec 03:30 IST
 
 - **It is literally the category brief.** Skeleton Crew asks for "a
   skeleton code template lean enough to be clear but flexible enough to
@@ -16,7 +16,7 @@ Demo (automatic), plus the Bonus Blog Prize if time allows.
   and the two apps differ in domain, vocabulary, actions, tags and
   visual identity while sharing zero app-level code. Versatility is
   demonstrable by diffing two config files.
-- **It plays to Sam's proven strengths.** Notice/deadline triage is the
+- **It plays to Swarnnim's proven strengths.** Notice/deadline triage is the
   exact problem he has already built and tested twice this month
   (Homingo deadline agent, 46/46 tests; Innodata task factory). The
   parser edge cases — PT→IST conversion, distractor issue-dates,
@@ -41,7 +41,7 @@ Demo (automatic), plus the Bonus Blog Prize if time allows.
 ## Alternative 1 — Costume Contest: single haunted deadline app, maximal UI polish
 
 A single Haunted Deadline Board with a heavily art-directed spooky web
-UI. *For:* one app is less code; Sam's DARKLINE palette (void black,
+UI. *For:* one app is less code; Swarnnim's DARKLINE palette (void black,
 ghost teal, warning red) gives a ready visual identity. *Against:* the
 category is judged against frontend specialists; Design is only one of
 five criteria, and a solo backend-strong builder risks spending the
@@ -54,7 +54,7 @@ the whole bet.
 
 Stitch the notice parser to `.ics` calendar export, a Kokoro-narrated
 "deadline séance" audio briefing, and a static board. *For:* genuinely
-incompatible-feeling parts; Sam owns a working Kokoro pipeline from
+incompatible-feeling parts; Swarnnim owns a working Kokoro pipeline from
 DARKLINE. *Against:* three integrations in three days invites demo
 fragility (audio generation time, file handling), and "incompatible
 technologies" reads weaker when all parts are Python files in one repo.
@@ -64,17 +64,17 @@ Skeleton Crew entry, where it strengthens both apps at once.
 ## Also considered and rejected
 
 - **Resurrection** (revive dead tech, e.g. an RSS/Atom notice reader):
-  no credible dead-tech story in Sam's stack, and the deadline-triage
+  no credible dead-tech story in Swarnnim's stack, and the deadline-triage
   core would be wasted.
 - **Resubmitting the Homingo agent as-is:** ineligible in spirit and
   letter — Kiroween requires a new project built in the window and
   built *with Kiro*. This pack is a fresh build (1 Dec) with a new
-  skeleton contract; Sam's Kiro session then extends it for real.
+  skeleton contract; Swarnnim's Kiro session then extends it for real.
 
 ## Prize lanes
 
 Primary: Best Skeleton Crew ($5,000) / overall placement. Parallel:
-Best Student Project: Skeleton Crew ($1,500 + Pro Max year) — Sam
+Best Student Project: Skeleton Crew ($1,500 + Pro Max year) — Swarnnim
 qualifies solo (PDEU diploma student); prepare LinkedIn, student email,
 year/degree, school name, and be ready to show enrollment proof.
 Automatic: Best Demo ($1,000). Optional, cheap: Bonus Blog Prize

@@ -2,31 +2,23 @@
 """App 1 — Haunted Deadline Board (for students).
 
 Built on the Skeleton Notice Crew skeleton: this file supplies only
-student vocabulary (categories, actions, spooky tags, sections).
-All parsing, scoring and rendering live in skeleton/notice_crew/.
+student vocabulary (categories, actions, spooky tags, sections) and
+a three-line entry point onto the skeleton's shared runner
+(notice_crew.cli.run_app). All parsing, scoring, rendering and CLI
+logic live in skeleton/notice_crew/ — diff this folder against the
+Graveyard Shift Board and only configuration changes.
 
-Run:  PYTHONPATH=skeleton python3 apps/haunted-deadline-board/app.py
+Run:  python3 apps/haunted-deadline-board/app.py
 """
 from __future__ import annotations
 
-import argparse
 import sys
-from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skeleton"))
 
-from notice_crew import (
-    BoardConfig,
-    build_board,
-    card_slug,
-    ics_for_notice,
-    render_html,
-    render_ics,
-    render_json,
-    render_markdown,
-)
-from notice_crew.dates import IST
+from notice_crew import BoardConfig
+from notice_crew.cli import run_app
 
 CONFIG = BoardConfig(
     name="Haunted Deadline Board",
@@ -35,12 +27,15 @@ CONFIG = BoardConfig(
     category_keywords={
         "exam": ["exam", "test", "quiz", "viva", "midterm", "end sem", "practical"],
         # "submission" was removed from assignment in the build session:
-        # Sam's real hackathon notices say "submissions close", and the
-        # generic word outvoted the hackathon signal (see BUILD-LOG.md).
+        # Swarnnim's real hackathon notices say "submissions close", and
+        # the generic word outvoted the hackathon signal (BUILD-LOG.md).
         "assignment": ["assignment", "homework", "lab report", "project report"],
         "hackathon": ["hackathon", "devpost", "hack2skill", "coding challenge", "buildathon"],
         "registration": ["register", "registration", "enrol", "enroll", "apply", "application"],
-        "fee": ["fee", "payment", "pay", "tuition", "fine"],
+        # "sip"/"instalment" added in the judge-fix pass: word-boundary
+        # matching (REQ-1.5) stopped "pay" firing inside "AutoPay", so
+        # the SIP sample needs its real vocabulary named here.
+        "fee": ["fee", "payment", "pay", "tuition", "fine", "sip", "instalment"],
     },
     category_actions={
         "exam": "Block revision time today; list topics and start with the weakest one.",
@@ -69,41 +64,8 @@ CONFIG = BoardConfig(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=CONFIG.name)
-    parser.add_argument("--samples", default=str(Path(__file__).parent / "samples"))
-    parser.add_argument("--out", default="out/haunted-deadline-board")
-    parser.add_argument("--now", default=None, help="ISO datetime for a deterministic demo")
-    args = parser.parse_args(argv)
-
-    now = datetime.fromisoformat(args.now).astimezone(IST) if args.now else datetime.now(IST)
-    texts = [p.read_text(encoding="utf-8") for p in sorted(Path(args.samples).glob("*.txt"))]
-    board = build_board(texts, CONFIG, now=now)
-
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "board.md").write_text(render_markdown(board, CONFIG), encoding="utf-8")
-    (out / "board.json").write_text(render_json(board, CONFIG), encoding="utf-8")
-    (out / "board.html").write_text(render_html(board, CONFIG), encoding="utf-8")
-    (out / "board.ics").write_text(render_ics(board, CONFIG, now=now), encoding="utf-8")
-    cards = out / "cards"
-    cards.mkdir(exist_ok=True)
-    seen: dict[str, int] = {}
-    dated = 0
-    for n in board:
-        if n.deadline is None:
-            continue
-        slug = card_slug(n.title)
-        seen[slug] = seen.get(slug, 0) + 1
-        if seen[slug] > 1:
-            slug = f"{slug}-{seen[slug]}"
-        (cards / f"{slug}.ics").write_text(ics_for_notice(n, CONFIG, now=now), encoding="utf-8")
-        dated += 1
-    print(f"{CONFIG.name}: {len(board)} notices -> {out}/board.md, board.json, board.html, "
-          f"board.ics + {dated} card .ics files")
-    for n in board:
-        when = n.deadline.strftime("%d %b %H:%M IST") if n.deadline else "no deadline"
-        print(f"  [{n.urgency:8}] {when:18} {n.title}")
-    return 0
+    return run_app(CONFIG, "out/haunted-deadline-board", argv,
+                   samples_dir=Path(__file__).parent / "samples")
 
 
 if __name__ == "__main__":

@@ -11,9 +11,9 @@
   session (board file + per-card files, spec in
   `.kiro/specs/ics-calendar-export/`); importing is the calendar
   app's job, syncing back is out of scope.
-- Real notices are the test data that matters: Sam's own December
-  deadlines (hackathon submissions, SIP due dates) are samples
-  05–08 on the student board, and parser gaps they exposed
+- Real notices are the test data that matters: Swarnnim's own
+  December deadlines (hackathon submissions, SIP due dates) are
+  samples 05–08 on the student board, and parser gaps they exposed
   (year-less dates) were fixed tests-first.
 - Voice: Halloween-flavoured but always useful. A tag may say
   "THE CLOCK STRIKES MIDNIGHT"; the card must still say "due within 24h".

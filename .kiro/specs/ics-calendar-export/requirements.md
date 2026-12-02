@@ -74,8 +74,10 @@ same events updated, not duplicated.
 ### Acceptance criteria
 
 1. THE SYSTEM SHALL derive each `UID` deterministically from board
-   name, notice title and deadline, so re-exporting an unchanged
-   board yields identical UIDs.
+   name, notice title, source, raw deadline text and deadline, so
+   re-exporting an unchanged board yields identical UIDs while two
+   distinct notices sharing a title and deadline stay distinct.
+   *(Seed strengthened in the 2 Dec judge-fix pass.)*
 2. THE SYSTEM SHALL accept an injectable generation time for
    `DTSTAMP`, so tests and the demo are deterministic.
 
@@ -86,3 +88,24 @@ same events updated, not duplicated.
    changes beyond calling the renderer.
 2. THE SYSTEM SHALL use only the Python standard library and make no
    network calls (REQ-6 of the core spec still applies).
+
+## Requirement ICS-6 — Reminders that arrive in time
+
+**User story:** As a student importing the board, I want reminders
+*before* each deadline, not an event that only fires at the deadline
+instant itself.
+
+### Acceptance criteria
+
+1. THE SYSTEM SHALL attach two `VALARM` reminders to every `VEVENT`:
+   `TRIGGER:-P1D` (one day before) and `TRIGGER:-PT1H` (one hour
+   before), each `ACTION:DISPLAY` with the notice title as its
+   description.
+2. WHEN a notice has secondary deadlines (core REQ-2.9), THE SYSTEM
+   SHALL list them in the event `DESCRIPTION` ("Also in this
+   notice: …").
+3. THE round-trip parser (ICS-3.3) SHALL skip `VALARM`
+   sub-components so alarm descriptions never overwrite the event
+   description.
+
+*(Added in the 2 Dec judge-fix pass.)*

@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Graveyard Shift Board
 BEGIN:VEVENT
-UID:85aa52f7eb1dec00@skeleton-notice-crew
+UID:2a0b97a281d39f5a@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261202T182900Z
 DTEND:20261202T185900Z
@@ -16,9 +16,19 @@ DESCRIPTION:Next action: Confirm who is on duty and message the backup volu
  oard — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:shift
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Volunteer roster for the winter fest
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Volunteer roster for the winter fest
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:0718b09d0f166a56@skeleton-notice-crew
+UID:86574ac03a356321@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261204T182900Z
 DTEND:20261204T185900Z
@@ -29,9 +39,19 @@ DESCRIPTION:Next action: Send the RSVP reminder and freeze the headcount.\n
  otice Crew (Kiroween 2026)
 CATEGORIES:rsvp
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:RSVP headcount for the alumni talk
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:RSVP headcount for the alumni talk
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2d80848c3effb94d@skeleton-notice-crew
+UID:cb1fd7d773d50652@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261205T182900Z
 DTEND:20261205T185900Z
@@ -42,9 +62,19 @@ DESCRIPTION:Next action: Confirm the venue hold in writing and note the ent
  ard — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:venue
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Auditorium venue hold expires soon
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Auditorium venue hold expires soon
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e9746da605bc7042@skeleton-notice-crew
+UID:45b6aaa6f105882b@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261206T182900Z
 DTEND:20261206T185900Z
@@ -55,5 +85,15 @@ DESCRIPTION:Next action: Reserve the gear\, test it once\, and pack cables
   Board — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:equipment
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Projector and sound equipment reservation
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Projector and sound equipment reservation
+END:VALARM
 END:VEVENT
 END:VCALENDAR

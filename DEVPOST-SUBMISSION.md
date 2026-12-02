@@ -1,12 +1,15 @@
 # Devpost submission draft — Skeleton Notice Crew (Kiroween 2026)
 
 > **How to use this file:** paste each block below into the matching
-> Devpost field. Replace `https://github.com/swarnnim/skeleton-notice-crew`, `https://swarnnim.github.io/skeleton-notice-crew/` and
-> `{{VIDEO_URL}}` with the real links at submission time. One block in
-> "How I built it" is marked **[UPDATE AFTER KIRO IDE SESSION]** — swap
-> in the bracketed sentences only after Sam's in-IDE Kiro session has
-> actually happened; until then the draft states plainly that it is
-> pending. Nothing in this draft claims work that has not been done.
+> Devpost field. The GitHub repo and Pages links below are live
+> (verify each signed-out before pasting); replace `{{VIDEO_URL}}`
+> after the public upload. One block in "How I built it" is marked
+> **[UPDATE AFTER KIRO SESSION]** — swap in the bracketed sentences
+> (and the "Built with" line) only after Swarnnim's hands-on Kiro
+> session has actually happened; until then the draft states
+> plainly that it is pending. Video re-narration items are listed
+> in `VIDEO-FIXES.md`. Nothing in this draft claims work that has
+> not been done.
 > Deadline: **5 Dec 2026, 03:30 IST** (4 Dec 2026, 2:00 PM PT).
 
 ---
@@ -44,6 +47,19 @@ the feeling that gets a procrastinator moving.
 
 ## What it does
 
+> **In 30 seconds:** paste plain-text notices in; get a sorted action
+> board out — every deadline normalised to IST, categorised,
+> urgency-banded with a spooky tag, with one concrete next action
+> and a one-click calendar export. One tested skeleton powers two
+> distinct apps (students; club/event crews) that differ only in
+> configuration. Offline, zero-cost, Python stdlib only. 81 tests
+> green from a clean clone.
+>
+> Try it: open https://swarnnim.github.io/skeleton-notice-crew/ for
+> both live boards and `.ics` downloads, or run `python3 demo.py`
+> from https://github.com/swarnnim/skeleton-notice-crew and drop
+> your own `.txt` notice into `apps/haunted-deadline-board/samples/`.
+
 Skeleton Notice Crew turns plain-text notices — college circulars,
 hackathon emails, club messages — into a sorted action board. The
 skeleton is a four-stage pipeline:
@@ -67,28 +83,37 @@ and variants) are converted to IST with real DST rules — Kiroween's
 contains several dates, the one nearest a deadline keyword ("closes",
 "submit by", "last date") wins, and dates near distractor words
 ("issued on", "registered on", "opens") are penalised — the board
-never shows you the registration date dressed up as the deadline. If
-no date can be found, the card is flagged `unknown` for manual
-verification rather than guessed.
+never shows you the registration date dressed up as the deadline.
+Notices with two deadlines show both: the operative deadline on the
+card, secondary dates under "Also in this notice" — the board never
+hides a date it found. Every card also shows the raw text its
+deadline was parsed from, so any conversion can be audited at a
+glance. If no date can be found, the card is flagged `unknown` for
+manual verification rather than guessed.
 
 **Urgency bands** — overdue, critical (≤ 24h), urgent (≤ 72h), soon
 (≤ 7 days), later, unknown — sort the board earliest-first, each with
 a spooky tag from the app ("THE CLOCK STRIKES MIDNIGHT",
-"TONIGHT'S HAUNT") while the plain urgency word stays visible beside
-it, so the theme never hides meaning.
+"TONIGHT'S HAUNT") while the plain urgency word and a human
+countdown ("in 12h", "overdue by 5h") stay visible beside it, so the
+theme never hides meaning.
 
 **Outputs:** Markdown for notes, JSON for tools, a single
 self-contained HTML board (inline CSS, no JavaScript, no external
 assets — notice text is HTML-escaped, since notices are untrusted
 input), and **iCalendar export**: one `board.ics` plus one `.ics` per
-dated card, with RFC 5545 escaping and 75-octet line folding, verified
-by parsing the generated files back.
+dated card, with RFC 5545 escaping and 75-octet line folding,
+reminders one day and one hour before each deadline, verified by
+parsing the generated files back.
 
-**Two applications, one skeleton, zero shared app code** — the
+**Two applications, one skeleton, configuration only** — the
 Skeleton Crew proof. An app supplies only a `BoardConfig`: category
 keywords, next-action templates, spooky tags, section titles and an
-accent colour. Everything else — parsing, scoring, rendering — lives
-in the skeleton.
+accent colour, plus a three-line entry point onto the skeleton's
+single shared runner. Everything else — parsing, scoring,
+rendering, CLI — lives in the skeleton, and a test enforces the
+split: both apps call the same `run_app`, and neither app file
+contains CLI logic.
 
 | | Haunted Deadline Board | Graveyard Shift Board |
 |---|---|---|
@@ -101,7 +126,8 @@ Feed the same notice text to both apps and you get app-appropriate
 categories, actions and tags. The student board ships with eight
 sample notices, four of them my real December 2026 deadlines
 (Innodata and Homingo submissions, the Kiroween credit request, a
-Groww SIP); the crew board ships with four club-operations samples.
+monthly SIP instalment — amount/fund redacted for the public repo);
+the crew board ships with four club-operations samples.
 
 The whole system is **zero-cost and offline**: Python standard library
 only, no network calls, no API keys, no accounts. It runs with
@@ -110,13 +136,13 @@ the development environment, not a runtime dependency.
 
 ## How I built it
 
-I built this with Kiro's spec-driven workflow, and the repository
-shows the working: two specs, three steering files, an agent-hook
-definition with its runner, and a build log (`BUILD-LOG.md`) that
-records exactly what was built when. I am deliberately specific
-below, including what I did *not* use and what is still pending,
-because the honest split is the strongest evidence that the workflow
-was real.
+I built this following Kiro's spec-driven workflow, and the
+repository shows the working: two specs, three steering files, an
+agent-hook definition with its runner, and a build log
+(`BUILD-LOG.md`) that records exactly what was built when. I am
+deliberately specific below, including what I did *not* use and
+what is still pending, because the honest split is the strongest
+evidence that the workflow was real.
 
 **Spec-driven development.** The core build is specified in
 `.kiro/specs/skeleton-notice-crew/`: `requirements.md` (user stories
@@ -191,11 +217,18 @@ it through the spec workflow: my four real December notices as new
 samples, year-less dates and date ranges (spec updated first),
 spec-first `.ics` export, property-based tests, the hook runner, the
 steering refresh and the generated `docs/` site — taking the suite
-from **33 to 73 tests**, green at every step, every behaviour change
-landed tests-first. `BUILD-LOG.md` records this split in full,
-including the bugs the tests caught.
+from **33 to 73 tests**. A strict-judge fix pass on 2 Dec (tasks
+20–27) then attacked the shipped pack the way a judge would —
+diffing the two apps, probing the flagship samples, testing a
+summer PST string — and fixed what it found, tests-first: one
+shared CLI runner so "configuration only" is literal, secondary
+deadlines surfaced instead of hidden, whole-word category matching,
+fixed offsets for explicit PST/PDT/EST/EDT, card audit trails,
+calendar alarms — taking the suite from **73 to 81 tests**, green at
+every step. `BUILD-LOG.md` records this split in full, including
+the bugs the tests caught.
 
-**[UPDATE AFTER KIRO IDE SESSION — pending as of this draft.]** The
+**[UPDATE AFTER KIRO SESSION — pending as of this draft.]** The
 build above followed Kiro's spec workflow with the artifacts in this
 repo; my remaining hands-on step before submitting is a session
 driving Kiro myself (IDE) with this repo open: regenerating steering
@@ -251,20 +284,40 @@ wiring pinned by tests — and scheduled recreation through Kiro's
 Agent Hooks UI as a named pre-submission step rather than pretending
 it was already Kiro-generated.
 
+**Judging my own submission like a strict judge.** On 2 Dec I
+attacked the finished pack the way a judge would: diff the two apps
+(they duplicated a CLI `main()` — "configuration only" was not yet
+literal), probe the flagship samples (the Innodata card hid its
+team-formation deadline behind the submission close; "latest
+example circular" classified as an exam via substring matching),
+and test a summer PST string (explicit `PST` converted with DST
+rules — the mirror image of the oracle bug PBT had caught, this
+time in the parser). Each find became a spec criterion, a failing
+test, then a fix — including the discovery that my SIP sample had
+only ever classified as `fee` because "pay" fired inside
+"AutoPay".
+
 ## Accomplishments I'm proud of
 
-- **73 tests green**, verified from a clean clone (`python3 demo.py`
+- **81 tests green**, verified from a clean clone (`python3 demo.py`
   and the full suite both run with zero dependencies): unit and
   end-to-end tests, `.ics` structure/round-trip tests, seeded
-  property-based tests and hook-wiring tests. The suite grew 33 → 73
-  during the build session with every behaviour change landed
-  tests-first.
+  property-based tests and hook-wiring tests. The suite grew
+  33 → 73 → 81 across the starter, build session and judge-fix
+  pass, with every behaviour change landed tests-first.
 - **Real-notice fixes, each tests-first:** year-less dates with year
   inference; date ranges resolving to the range end; distractor
   rejection so "registered on" never beats "closes"; explicit-time
   tie-breaking; and exact PT→IST conversion — Kiroween's
   `4 Dec 2:00 PM PT` → `5 Dec 03:30 IST`, and in the exported
   calendar `5 Dec 03:30 IST` → `20261204T220000Z`.
+- **Secondary-deadline surfacing:** multi-deadline notices
+  (team-formation + submission closes) show every date found —
+  operative deadline on the card, the rest under "Also in this
+  notice", decoy dates excluded — added after judge-style probing
+  of my own samples. Cards also carry their audit trail (plain
+  urgency band, countdown, "Parsed from" raw text), and calendar
+  events remind one day and one hour before each deadline.
 - **PBT caught a DST bug in my own test oracle** (fixed PST offset vs
   July PDT) and thereby verified the parser's DST handling — a
   small, honest proof the property tests do real work.
@@ -274,9 +327,10 @@ it was already Kiro-generated.
   files read back correctly — 8 student events, 4 crew events —
   and both apps gained calendar export with zero app-logic changes.
 - **Versatility you can diff:** the two apps differ in domain,
-  vocabulary, actions, tags and visual identity while sharing zero
-  app-level code; the Skeleton Crew claim is demonstrable by diffing
-  two config files.
+  vocabulary, actions, tags and visual identity while sharing one
+  skeleton runner; the Skeleton Crew claim is demonstrable by
+  diffing two config files — and enforced by a test asserting both
+  apps call the same `run_app` and carry no CLI logic of their own.
 - **Zero-cost, offline, honest:** stdlib only, no network, no keys —
   and a build log that records the starter/build-session split and
   every bug the tests caught, including the ones in my own tests.
@@ -305,15 +359,17 @@ it was already Kiro-generated.
 
 ## What's next
 
-- Complete my hands-on Kiro IDE session (steering regeneration diff,
+- Complete my hands-on Kiro session (steering regeneration diff,
   hook recreation via the Agent Hooks UI, one small spec-first
-  in-IDE change) and fold the evidence into the repo history and
+  in-Kiro change) and fold the evidence into the repo history and
   demo video before submitting.
 - Ingestion beyond pasted text: read notices from a folder of
   `.eml`/`.txt` files and from exported chat logs, keeping the same
   offline guarantee.
-- Recurring deadlines ("every Friday", "monthly on the 4th") and
-  multi-deadline notices rendered as one card per obligation.
+- Recurring deadlines ("every Friday", "monthly on the 4th"), and
+  multi-deadline notices promoted from "Also in this notice" lines
+  to one card per obligation when a notice carries three or more
+  deadlines.
 - More app configs on the same skeleton — hostel mess menus, club
   recruitment drives, exam-cell circulars — each a new `BoardConfig`,
   no skeleton changes; that is the Skeleton Crew bet paying off.
@@ -330,21 +386,27 @@ it was already Kiro-generated.
   exactly the category brief.
 - **Bonus: Best Student Project (Skeleton Crew).** I am entering
   solo. I am Swarnnim Agnihotri, an engineering diploma student at
-  Pandit Deendayal Energy University, Ahmedabad, India. LinkedIn:
-  https://www.linkedin.com/in/swarnnim-agnihotri-91b1753aa/ —
-  student email, year and degree, and school name are provided in
-  the submission form fields, and proof of enrollment is ready if
-  requested.
+  Pandit Deendayal Energy University, Ahmedabad, India. Form
+  fields: LinkedIn
+  https://www.linkedin.com/in/swarnnim-agnihotri-91b1753aa/ ·
+  student email samrock9589@gmail.com · year + degree: Diploma in
+  Computer Engineering, expected graduation April 2028 · school:
+  Pandit Deendayal Energy University, Ahmedabad, India. Proof of
+  enrollment is ready if requested.
 - **Bonus: Best Demo** — automatic consideration; the demo video
   shows the project working end-to-end on the machine it was built
   on.
 
 ## Built with
 
+Kiro spec format (specs, steering, hooks authored to Kiro's
+workflow) · Python 3.11+ standard library only · RFC 5545
+(iCalendar) · GitHub Pages (static working-app hosting) · MIT
+License
+
+<!-- After the hands-on Kiro session, replace the first clause with:
 Kiro (spec-driven development, steering, agent hooks,
-property-based testing) · Python 3.11+ standard library only ·
-RFC 5545 (iCalendar) · GitHub Pages (static working-app hosting) ·
-MIT License
+property-based testing) -->
 
 ## Links
 
@@ -360,13 +422,27 @@ python3 demo.py
 PYTHONPATH=skeleton python3 -m unittest discover -s tests -v
 ```
 
+## Testing instructions (for judges)
+
+No login anywhere. Open the working-app URL for both live boards
+and `.ics` downloads (import one into any calendar app — events
+land at the correct IST instants with -1d/-1h reminders). To run
+locally: Python 3.11+, `python3 demo.py`, then
+`PYTHONPATH=skeleton python3 -m unittest discover -s tests -v`
+(expect `Ran 81 tests ... OK`). To probe the parser, drop your own
+`.txt` notice into `apps/haunted-deadline-board/samples/` and
+re-run `python3 demo.py`; a notice with no findable date renders as
+a "VERIFY MANUALLY" card rather than failing. Dates are read as
+Indian DD/MM/YYYY; explicit PST/PDT/EST/EDT are fixed offsets,
+PT/ET follow DST.
+
 ---
 
 ## Submission checklist (internal — do not paste)
 
 Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
 
-### 1. Sam's Kiro IDE session (hands-on evidence — still pending)
+### 1. Swarnnim's Kiro session (hands-on evidence — still pending)
 
 - [ ] Open the repo in Kiro (IDE). Run steering
       generation/refresh; diff against `.kiro/steering/`; keep the
@@ -385,47 +461,53 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
 - [ ] Run `tests/test_properties.py` from Kiro; optionally ask Kiro
       to add one more property (e.g. excerpt length bound) and
       record the result.
-- [ ] Make one small Kiro-built change in the IDE (suggested: a
-      `--format` flag on the app CLIs, or a "days remaining" line on
-      HTML cards) — spec it in Kiro first, keep the suite green,
-      commit separately so the history shows it.
+- [ ] Make one small Kiro-built change in Kiro (suggested: a
+      `--format` flag on the shared runner in `notice_crew/cli.py`
+      — the countdown line was already shipped by the judge-fix
+      pass, so do not duplicate it) — spec it in Kiro first, keep
+      the suite green, commit separately so the history shows it.
 - [ ] Screenshot/record the hook firing for the demo video
-      (`demo-video-script.md` 2:10–2:40 segment).
-- [ ] Update the **[UPDATE AFTER KIRO IDE SESSION]** paragraph in
-      "How I built it" above with what actually happened, and the
+      (`demo-video-script.md` 2:10–2:40 segment; re-narration list
+      in `VIDEO-FIXES.md`).
+- [ ] Update the **[UPDATE AFTER KIRO SESSION]** paragraph in
+      "How I built it" above with what actually happened, swap the
+      "Built with" first clause to the Kiro wording, and update the
       README honesty note if the session changes any claim.
 
 ### 2. GitHub public push
 
-- [ ] Secret-scan the repo: no credentials, tokens or ID details
-      anywhere.
-- [ ] Push the repo **public** on GitHub (GitHub only — not
+- [x] Secret-scan the repo: no credentials, tokens or ID details
+      anywhere (the student email in this draft is the intended
+      form field; the SIP sample is redacted).
+- [x] Push the repo **public** on GitHub (GitHub only — not
       GitLab/Bitbucket), all commits included (`187611a`,
-      `ceb8332`, plus the IDE-session commit).
-- [ ] Confirm `/.kiro` is committed at the repo root and **not** in
+      `ceb8332`, `8ecccd2`, `e7875fc`). Judge-fix + Kiro-session
+      commits push after review.
+- [x] Confirm `/.kiro` is committed at the repo root and **not** in
       `.gitignore` (current `.gitignore` excludes only `out/` and
       Python caches; the official page warns gitignoring `/.kiro`
       "could disqualify").
-- [ ] Confirm `LICENSE` (MIT) is present and detected in the repo
+- [x] Confirm `LICENSE` (MIT) is present and detected in the repo
       About section.
-- [ ] Confirm the two app folders, `skeleton/` and `tests/` are
+- [x] Confirm the two app folders, `skeleton/` and `tests/` are
       present; verify from a clean clone that `python3 demo.py` and
       `PYTHONPATH=skeleton python3 -m unittest discover -s tests -v`
-      both work (73 tests green).
-- [ ] Fill in `https://github.com/swarnnim/skeleton-notice-crew` above with the real repo URL.
+      both work (81 tests green after the judge-fix pass).
+- [x] Repo URL filled above:
+      https://github.com/swarnnim/skeleton-notice-crew
 
 ### 3. GitHub Pages (working-app URL)
 
-- [ ] Repo **Settings → Pages → Build and deployment → Source:
-      Deploy from a branch**; branch **main**, folder **/docs** →
-      Save (`docs/` is generated by `python3 demo.py` — never
-      hand-edit it).
-- [ ] Wait for deployment (Actions tab); copy the site URL
-      (`https://swarnnim.github.io/<repo-name>/`).
-- [ ] Verify **signed out** (private/incognito window): open both
-      boards, download both `.ics` files, import one `.ics` into a
-      calendar app and confirm events land at the right IST times.
-- [ ] Fill in `https://swarnnim.github.io/skeleton-notice-crew/` above.
+- [x] Repo **Settings → Pages → Build and deployment → Source:
+      Deploy from a branch**; branch **main**, folder **/docs**
+      (`docs/` is generated by `python3 demo.py` — never hand-edit
+      it).
+- [x] Site live: https://swarnnim.github.io/skeleton-notice-crew/
+- [ ] Re-verify **signed out** after the judge-fix push (private
+      window): both boards load (mobile viewport), both `.ics`
+      files download, one `.ics` imports with correct IST times
+      and -1d/-1h reminders; screenshot both boards + the Kiro
+      hook firing for the Devpost gallery.
 
 ### 4. Demo video
 
@@ -435,6 +517,9 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
       records the hook firing in Kiro, swap that clip in and
       re-export before upload). No third-party trademarks or
       copyrighted music.
+- [ ] Apply `VIDEO-FIXES.md` (hook narration present-tense fix,
+      73 → 81 test count, "configuration only" now literal,
+      secondary-deadline + audit-trail shots) and re-export.
 - [ ] Upload **public** on YouTube; re-open the link signed out and
       confirm it plays.
 - [ ] Fill in `{{VIDEO_URL}}` above.
@@ -444,10 +529,11 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
 - [ ] Category: **Skeleton Crew**.
 - [ ] Bonus prizes: **Best Student Project** opted in — fill the
       student fields: LinkedIn
-      https://www.linkedin.com/in/swarnnim-agnihotri-91b1753aa/,
-      student email, year + degree, school name (Pandit Deendayal
-      Energy University); enrollment proof ready if asked.
-      **Best Demo** is automatic.
+      https://www.linkedin.com/in/swarnnim-agnihotri-91b1753aa/ ·
+      student email samrock9589@gmail.com · year + degree: Diploma
+      in Computer Engineering, expected graduation April 2028 ·
+      school: Pandit Deendayal Energy University, Ahmedabad, India;
+      enrollment proof ready if asked. **Best Demo** is automatic.
 - [ ] Do NOT claim Best Ghost of Kiroween Past — Kiroween 2025
       registration is unverified.
 - [ ] Paste Title, Tagline, Inspiration, What it does, How I built

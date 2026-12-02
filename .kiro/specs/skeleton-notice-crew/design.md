@@ -25,13 +25,15 @@ notice text ──► extract ──► find deadline ──► score urgency �
 | Scoring | `skeleton/notice_crew/scoring.py` | Urgency bands, board sort order |
 | Pipeline | `skeleton/notice_crew/pipeline.py` | `parse_notice`, `build_board` |
 | Board | `skeleton/notice_crew/board.py` | Markdown / JSON / HTML renderers |
-| Apps | `apps/<app>/app.py` | One `BoardConfig` + CLI per application |
+| CLI | `skeleton/notice_crew/cli.py` | One shared `run_app` runner for every app |
+| Apps | `apps/<app>/app.py` | One `BoardConfig` + a minimal entry point per application |
 
 ## Data models
 
 `Notice`: title, source, deadline (aware datetime in IST or `None`),
 category, urgency, next_action, spooky_tag, excerpt, deadline_text (the
-raw matched text, kept for auditability).
+raw matched text, kept for auditability), other_dates (secondary
+deadlines from the same notice, REQ-2.9).
 
 `BoardConfig`: name, tagline, category_keywords, category_actions,
 spooky_tags, section_titles, accent, default_action.
@@ -48,15 +50,26 @@ spooky_tags, section_titles, accent, default_action.
 1b. **Year-less dates and ranges.** Real circulars write "close 6 Dec"
    with no year. The year is inferred from the injected `now`
    (rolling forward past ~6 months), and ranges ("4-6 Dec") resolve
-   to the range end. *(Build session, tests-first from Sam's real
-   notices; see BUILD-LOG.md.)*
+   to the range end. *(Build session, tests-first from Swarnnim's
+   real notices; see BUILD-LOG.md.)*
+1c. **Secondary deadlines are surfaced.** `find_deadlines` returns the
+   operative deadline plus every other genuine deadline in the
+   notice; decoys (a distractor word immediately before the date —
+   "Issued on", "Registered on") are excluded. Cards render the
+   extras as "Also in this notice: …" so a team-formation close is
+   never hidden behind a submission close. *(Judge-fix pass.)*
+1d. **Explicit offsets vs zone names.** PST/PDT/EST/EDT are fixed
+   offsets; PT/ET go through `ZoneInfo` DST rules. "11:00 PM PST"
+   in July is UTC-8. *(Judge-fix pass.)*
 2. **Date-only = 23:59 IST.** "Last date: 5 Dec" means the end of 5 Dec
    for an Indian student; documented and tested.
 3. **Injectable `now`.** Every entry point accepts a fixed current time,
    so tests and the demo video are deterministic.
 4. **Spooky tags are decoration, never replacement.** The plain urgency
-   band is always present in JSON and section titles; the tag adds the
-   Halloween voice without hiding meaning.
+   band with its meaning ("critical · due within 24h") and a human
+   countdown sit on every card beside the tag, in Markdown and HTML
+   as well as JSON; the tag adds the Halloween voice without hiding
+   meaning. *(On-card plain band + countdown: judge-fix pass.)*
 5. **HTML board is one static file.** Inline CSS, no JavaScript, all
    notice text escaped. It opens from disk and demos cleanly on video.
 

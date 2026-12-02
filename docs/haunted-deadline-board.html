@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haunted Deadline Board</title>
 <style>
 body{background:#05090D;color:#DDE6E8;font-family:Georgia,serif;margin:0;padding:32px}
@@ -11,63 +12,78 @@ h2{color:#DDE6E8;border-bottom:1px solid #123a42;padding-bottom:6px;margin-top:3
 .card h3{margin:0 0 6px 0;font-size:1.05rem}
 .tag{display:inline-block;background:#05090D;color:#16A6A6;border:1px solid #16A6A6;
  border-radius:999px;padding:1px 10px;font-size:.78rem;letter-spacing:.06em}
+.plain{display:inline-block;background:#16A6A6;color:#05090D;border:1px solid #16A6A6;
+ border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:bold;margin-left:6px}
 .meta{color:#9fc4c4;font-size:.9rem;margin:6px 0}
+.audit{color:#7fa3a3;font-size:.82rem;margin:4px 0}
 .action{color:#fff}
 footer{color:#5f7d7d;font-size:.8rem;margin-top:40px}
+@media (max-width:600px){body{padding:16px}.card{padding:12px 14px}}
 </style></head><body>
 <h1>Haunted Deadline Board</h1>
 <p class="tagline">Every assignment, exam and hackathon deadline — exorcised into one action board.</p>
 <h2>Midnight Approaches (due within 24h) (1)</h2>
 <div class="card">
 <h3>Kiroween free credits — request closes tonight</h3>
-<span class="tag">THE CLOCK STRIKES MIDNIGHT</span>
-<p class="meta">Deadline: 02 Dec 2026, 01:30 AM IST · Source: Devpost · Category: hackathon</p>
+<span class="tag">THE CLOCK STRIKES MIDNIGHT</span><span class="plain">critical · due within 24h</span>
+<p class="meta">Deadline: 02 Dec 2026, 01:30 AM IST · in 4h · Source: Devpost · Category: hackathon</p>
+<p class="audit">Parsed from: &ldquo;1 Dec 12:00 PM PT&rdquo;</p>
+<p class="audit">Also in this notice: 04 Dec 2026, 11:59 PM IST (&quot;4 Dec.&quot;)</p>
 <p class="action">Next action: Confirm registration, pick the track, and protect build time before the deadline.</p>
 </div>
 <h2>Scratching at the Door (due within 72h) (1)</h2>
 <div class="card">
 <h3>Data Structures lab report submission</h3>
-<span class="tag">SOMETHING IS SCRATCHING AT THE DOOR</span>
-<p class="meta">Deadline: 03 Dec 2026, 11:59 PM IST · Source: Department notice board · Category: assignment</p>
+<span class="tag">SOMETHING IS SCRATCHING AT THE DOOR</span><span class="plain">urgent · due within 72h</span>
+<p class="meta">Deadline: 03 Dec 2026, 11:59 PM IST · in 2 days · Source: Department notice board · Category: assignment</p>
+<p class="audit">Parsed from: &ldquo;3 Dec 2026, 11:59 PM IST&rdquo;</p>
 <p class="action">Next action: Open the brief, draft the outline, and finish a first version before polishing.</p>
 </div>
 <h2>Cold Drafts (due within 7 days) (4)</h2>
 <div class="card">
-<h3>Groww SIP due — Nippon India Silver ETF</h3>
-<span class="tag">A COLD DRAFT APPROACHES</span>
-<p class="meta">Deadline: 04 Dec 2026, 11:59 PM IST · Source: Groww · Category: fee</p>
+<h3>Monthly SIP due — instalment reminder</h3>
+<span class="tag">A COLD DRAFT APPROACHES</span><span class="plain">soon · due within 7 days</span>
+<p class="meta">Deadline: 04 Dec 2026, 11:59 PM IST · in 3 days · Source: Groww · Category: fee</p>
+<p class="audit">Parsed from: &ldquo;4 Dec.&rdquo;</p>
 <p class="action">Next action: Pay through the official portal and save the receipt screenshot.</p>
 </div>
 <div class="card">
 <h3>Kiroween 2026 hackathon submission deadline</h3>
-<span class="tag">A COLD DRAFT APPROACHES</span>
-<p class="meta">Deadline: 05 Dec 2026, 03:30 AM IST · Source: Devpost · Category: hackathon</p>
+<span class="tag">A COLD DRAFT APPROACHES</span><span class="plain">soon · due within 7 days</span>
+<p class="meta">Deadline: 05 Dec 2026, 03:30 AM IST · in 3 days · Source: Devpost · Category: hackathon</p>
+<p class="audit">Parsed from: &ldquo;4 Dec 2026 at 2:00 PM PT&rdquo;</p>
 <p class="action">Next action: Confirm registration, pick the track, and protect build time before the deadline.</p>
 </div>
 <div class="card">
 <h3>Innodata AI Hackathon — prototype submission</h3>
-<span class="tag">A COLD DRAFT APPROACHES</span>
-<p class="meta">Deadline: 06 Dec 2026, 11:55 PM IST · Source: Hack2Skill · Category: hackathon</p>
+<span class="tag">A COLD DRAFT APPROACHES</span><span class="plain">soon · due within 7 days</span>
+<p class="meta">Deadline: 06 Dec 2026, 11:55 PM IST · in 5 days · Source: Hack2Skill · Category: hackathon</p>
+<p class="audit">Parsed from: &ldquo;6 Dec, 11:55 PM IST&rdquo;</p>
+<p class="audit">Also in this notice: 06 Dec 2026, 04:06 PM IST (&quot;6 Dec, 4:06 PM IST&quot;)</p>
 <p class="action">Next action: Confirm registration, pick the track, and protect build time before the deadline.</p>
 </div>
 <div class="card">
 <h3>Homingo Hack Days hackathon — submission window</h3>
-<span class="tag">A COLD DRAFT APPROACHES</span>
-<p class="meta">Deadline: 06 Dec 2026, 11:59 PM IST · Source: Homingo · Category: hackathon</p>
+<span class="tag">A COLD DRAFT APPROACHES</span><span class="plain">soon · due within 7 days</span>
+<p class="meta">Deadline: 06 Dec 2026, 11:59 PM IST · in 5 days · Source: Homingo · Category: hackathon</p>
+<p class="audit">Parsed from: &ldquo;6 Dec 23:59 IST&rdquo;</p>
 <p class="action">Next action: Confirm registration, pick the track, and protect build time before the deadline.</p>
 </div>
 <h2>Resting in the Crypt (later) (2)</h2>
 <div class="card">
 <h3>End-semester exam timetable released</h3>
-<span class="tag">RESTING IN THE CRYPT</span>
-<p class="meta">Deadline: 08 Dec 2026, 11:59 PM IST · Source: Examination cell · Category: exam</p>
+<span class="tag">RESTING IN THE CRYPT</span><span class="plain">later · due in over 7 days</span>
+<p class="meta">Deadline: 08 Dec 2026, 11:59 PM IST · in 7 days · Source: Examination cell · Category: exam</p>
+<p class="audit">Parsed from: &ldquo;8 Dec 2026&rdquo;</p>
+<p class="audit">Also in this notice: 12 Dec 2026, 11:59 PM IST (&quot;12 Dec 2026&quot;)</p>
 <p class="action">Next action: Block revision time today; list topics and start with the weakest one.</p>
 </div>
 <div class="card">
 <h3>AWS Student AI Bootcamp registration</h3>
-<span class="tag">RESTING IN THE CRYPT</span>
-<p class="meta">Deadline: 20 Dec 2026, 11:59 PM IST · Source: Unstop listing · Category: registration</p>
+<span class="tag">RESTING IN THE CRYPT</span><span class="plain">later · due in over 7 days</span>
+<p class="meta">Deadline: 20 Dec 2026, 11:59 PM IST · in 19 days · Source: Unstop listing · Category: registration</p>
+<p class="audit">Parsed from: &ldquo;20 Dec 2026, 23:59 IST&rdquo;</p>
 <p class="action">Next action: Complete the registration form now — do not leave eligibility fields for later.</p>
 </div>
-<footer>Generated by Skeleton Notice Crew — built with Kiro for Kiroween 2026.</footer>
+<footer>Generated by Skeleton Notice Crew — spec-driven for Kiroween 2026.</footer>
 </body></html>

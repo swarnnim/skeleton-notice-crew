@@ -92,6 +92,23 @@ class TestIcsStructure(unittest.TestCase):
         self.assertEqual(uids_a, uids_b)  # DTSTAMP differs, UIDs do not
         self.assertEqual(len(set(uids_a)), len(uids_a))
 
+    def test_alarms_and_uid_strength(self):
+        # Judge-fix pass (ICS-6): every event carries -1d and -1h
+        # alarms; round-trip parsing keeps the event description
+        # intact (alarm DESCRIPTIONs must not overwrite it); and two
+        # notices sharing title+deadline but differing in source get
+        # distinct UIDs instead of merging on re-import.
+        self.assertIn("TRIGGER:-P1D", self.ics)
+        self.assertIn("TRIGGER:-PT1H", self.ics)
+        lab = [e for e in parse_ics(self.ics) if "Lab report" in e["summary"]][0]
+        self.assertIn("Next action:", lab["description"])
+        twins = build_board([
+            "Subject: Fee deadline\nFrom: Accounts office\nPay by 3 Dec 2026.",
+            "Subject: Fee deadline\nFrom: Hostel office\nPay by 3 Dec 2026.",
+        ], STUDENT.CONFIG, now=NOW)
+        uids = [e["uid"] for e in parse_ics(render_ics(twins, STUDENT.CONFIG, now=NOW))]
+        self.assertEqual(len(set(uids)), 2)
+
 
 class TestIcsTextSafety(unittest.TestCase):
     def test_escape_round_trip(self):

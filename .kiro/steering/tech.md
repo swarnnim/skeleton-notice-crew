@@ -18,6 +18,11 @@
 - Year-less dates ("close 6 Dec") infer the year from the injected
   `now`, rolling forward when the date is >~6 months past; date
   ranges resolve to the range end.
+- Secondary deadlines surface ("Also in this notice"); decoy dates
+  introduced by distractor words never do. Explicit PST/PDT/EST/EDT
+  are fixed offsets; PT/ET follow DST. Category keywords match
+  whole words only, never substrings.
+- A naive `--now` means IST, never machine-local time.
 - Notice text is untrusted input: always HTML-escape it in renderers.
 - Keep the skeleton app-agnostic. If a change mentions "exam" or
   "shift", it belongs in an app config, not in `skeleton/`.

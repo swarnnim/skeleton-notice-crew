@@ -1,4 +1,4 @@
-# TONIGHT — Kiroween credits: Sam's exact steps
+# TONIGHT — Kiroween credits: Swarnnim's exact steps
 
 **Deadline: credit requests close 1 Dec 2026, 12:00 PM PT = 2 Dec 2026,
 01:30 IST.** Do these yourself — they involve your Kiro account and your

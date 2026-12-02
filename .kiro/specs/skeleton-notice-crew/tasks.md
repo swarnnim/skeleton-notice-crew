@@ -25,46 +25,82 @@ for the Kiro write-up.
       + CLI, zero skeleton changes (REQ-5)
 - [x] 10. Deterministic demo script building both boards (REQ-4)
 
-## Kiro build session (Sam, in Kiro — keep the evidence honest)
+## Build session (1 Dec, outside Kiro) + Swarnnim's Kiro session
 
-Completed in the 1 Dec build session; see `BUILD-LOG.md` for the
-exact starter/build-session split and the short list of hands-on
-verifications Sam repeats in the Kiro IDE (steering regeneration
-diff, hook recreation via the Hooks UI, PBT re-run).
+Tasks 11a–15 were completed in the 1 Dec build session, following
+this spec's workflow with the artifacts in this repo; see
+`BUILD-LOG.md` for the exact starter/build-session split. The
+hands-on Kiro sub-items (11b–14b) are Swarnnim's own session in
+Kiro (IDE/CLI/Web) and stay unchecked until that session happens —
+they are checked only in that session's own commit.
 
-- [x] 11. Open the repo in Kiro; generate/refresh steering docs and
-      compare with `.kiro/steering/` (REQ-5)
-      — steering audited against the code and refreshed (`.ics`
-      rules, PBT, `docs/`); Sam re-runs steering generation in Kiro
-      and diffs (BUILD-LOG.md).
-- [x] 12. In Kiro, review this spec stage by stage; use spec mode to add
-      ONE new feature (suggested: `.ics` calendar export per card) —
-      requirements → design → tasks → implement (REQ-2, REQ-4)
-      — done spec-first: `.kiro/specs/ics-calendar-export/` +
-      `skeleton/notice_crew/ics.py`, wired into both apps.
-- [x] 13. Create an agent hook in Kiro that runs the unit tests on save;
-      replace `.kiro/hooks/run-tests.json` with the Kiro-generated file
-      if the schema differs (REQ-6)
-      — runner `.kiro/hooks/run-tests.py` built and verified green/red;
-      Sam recreates the hook via Kiro's Hooks UI (BUILD-LOG.md).
-- [x] 14. Run property-based tests in Kiro for the properties listed in
-      design.md; record anything they catch (REQ-2, REQ-3, REQ-4)
-      — `tests/test_properties.py` (seeded stdlib PBT); first run
-      caught a wrong DST test oracle, parser correct (BUILD-LOG.md).
+- [x] 11a. Audit steering docs against the code and refresh
+      `.kiro/steering/` (REQ-5) — build session, outside Kiro:
+      `.ics` rules, PBT and `docs/` recorded as shipped.
+- [ ] 11b. In Kiro, generate/refresh steering docs; diff against
+      `.kiro/steering/`; keep the better wording; note one rule that
+      changed Kiro's output (REQ-5) — Swarnnim, in Kiro.
+- [x] 12a. Add ONE new feature spec-first: `.ics` calendar export —
+      requirements → design → tasks → implement (REQ-2, REQ-4) —
+      build session, outside Kiro: `.kiro/specs/ics-calendar-export/`
+      + `skeleton/notice_crew/ics.py`, wired into both apps.
+- [ ] 12b. In Kiro, review both specs stage by stage in spec mode;
+      note one moment the spec prevented rework (REQ-2, REQ-4) —
+      Swarnnim, in Kiro.
+- [x] 13a. Build the test-on-save hook runner and verify it green/red
+      (REQ-6) — build session, outside Kiro:
+      `.kiro/hooks/run-tests.py` + wiring tests.
+- [ ] 13b. Recreate the hook through Kiro's Agent Hooks UI (replace
+      `.kiro/hooks/run-tests.json` if Kiro's schema differs); save a
+      skeleton file and confirm the hook fires (REQ-6) — Swarnnim,
+      in Kiro.
+- [x] 14a. Write and run seeded property-based tests for the
+      properties in design.md (REQ-2, REQ-3, REQ-4) — build session,
+      outside Kiro: `tests/test_properties.py`; first run caught a
+      wrong DST test oracle, parser correct (BUILD-LOG.md).
+- [ ] 14b. Run the property tests from Kiro; record the result
+      (REQ-2, REQ-3, REQ-4) — Swarnnim, in Kiro.
 - [x] 15. Add 3–4 of your own real notices as samples; fix any parse
       misses with tests first (REQ-1, REQ-2)
       — samples 05–08 (Innodata, Homingo, Kiroween credits, Groww
       SIP); misses fixed tests-first: year-less dates, ranges,
       explicit-time tie-break, "submission" category tuning.
 
+## Judge-fix pass (2 Dec, outside Kiro — strict-judge review fixes)
+
+- [x] 20. One shared CLI runner (`notice_crew/cli.py`); both apps
+      reduced to config + entry point, with an automated diff-proof
+      test (REQ-5)
+- [x] 21. Surface secondary deadlines ("Also in this notice") in
+      Markdown/HTML/JSON/.ics; decoy dates excluded (REQ-2.9)
+- [x] 22. Whole-word category matching (REQ-1.6) + "sip"/"instalment"
+      fee vocabulary the substring bug had been masking
+- [x] 23. Fixed offsets for PST/PDT/EST/EDT; PT/ET stay DST-aware
+      (REQ-2.10)
+- [x] 24. Card audit trail: plain urgency chip, countdown,
+      "Parsed from", mobile viewport (REQ-3.3, REQ-4.4)
+- [x] 25. `.ics` alarms (-1d, -1h), stronger UIDs, VALARM-safe
+      round-trip parser (ICS-6)
+- [x] 26. Naive `--now` means IST; `Z` suffix accepted on all
+      supported Pythons (REQ-2.5 determinism)
+- [x] 27. Public-name + privacy sweep: "Swarnnim" in generated
+      pages; SIP sample amount/fund redacted; truthful Kiro framing
+      in README/board footer (REQ-6 honesty)
+
 ## Ship
 
-- [ ] 16. Push to a public GitHub repo; confirm `/.kiro` is committed
+- [x] 16. Push to a public GitHub repo; confirm `/.kiro` is committed
       (not gitignored) and the MIT LICENSE shows in the About section
+      — repo + GitHub Pages live (verified 2 Dec); judge-fix commits
+      push after review.
 - [ ] 17. Record the <3-minute demo video from `demo-video-script.md`;
       upload public on YouTube
+      — video produced (2:19); re-narration items in `VIDEO-FIXES.md`
+      land after the Kiro session, then upload.
 - [ ] 18. Write the Devpost text description + honest Kiro write-up
       (what Kiro did, what was pre-built as starter, what the hook/PBT
       caught); select Skeleton Crew + Best Student Project
+      — paste-ready draft in `DEVPOST-SUBMISSION.md`; the
+      [UPDATE AFTER KIRO SESSION] block swaps in after 11b–14b.
 - [ ] 19. Submit before 4 Dec 2026, 2:00 PM PT (5 Dec 03:30 IST);
       re-open the submission and verify every link

@@ -6,10 +6,10 @@
   specs/ics-calendar-export/    requirements.md · design.md · tasks.md
   steering/                     product.md · tech.md · structure.md
   hooks/                        run-tests.json + run-tests.py (tests on save)
-skeleton/notice_crew/           models · dates · extract · scoring · pipeline · board · ics
+skeleton/notice_crew/           models · dates · extract · scoring · pipeline · board · ics · cli (shared runner)
 apps/
-  haunted-deadline-board/       app.py (config+CLI) · samples/*.txt (8: 4 starter + 4 real)
-  graveyard-shift-board/        app.py (config+CLI) · samples/*.txt
+  haunted-deadline-board/       app.py (config + entry point) · samples/*.txt (8: 4 starter + 4 real)
+  graveyard-shift-board/        app.py (config + entry point) · samples/*.txt
 tests/                          test_notice_crew.py · test_ics.py · test_properties.py · test_hook.py
 demo.py                         deterministic two-app demo (also builds docs/)
 docs/                           GitHub Pages site (generated, committed)

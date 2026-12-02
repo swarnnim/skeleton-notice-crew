@@ -25,12 +25,25 @@ def extract_source(text: str) -> str:
     return "Unknown source"
 
 
+def _keyword_hits(lowered: str, keyword: str) -> int:
+    """Count whole-word keyword occurrences (REQ-1.6).
+
+    Word boundaries matter: substring counting classified "latest
+    example circular" as an exam ("test" in "latest", "exam" in
+    "example") and double-counted "pay" inside "payment". A keyword
+    now matches only when not flanked by letters, so "hackathon's"
+    still counts and "AutoPay" no longer counts as "pay".
+    """
+    pattern = r"(?<![a-z])" + re.escape(keyword.lower()) + r"(?![a-z])"
+    return len(re.findall(pattern, lowered))
+
+
 def extract_category(text: str, category_keywords: dict[str, list[str]]) -> str:
     """Most keyword hits wins; ties keep the app's declared order."""
     lowered = text.lower()
     best, best_hits = "general", 0
     for category, keywords in category_keywords.items():
-        hits = sum(lowered.count(kw.lower()) for kw in keywords)
+        hits = sum(_keyword_hits(lowered, kw) for kw in keywords)
         if hits > best_hits:
             best, best_hits = category, hits
     return best

@@ -45,6 +45,10 @@ obligations in seconds.
    the app's keyword map, choosing the category with the most keyword
    hits, or "general" when nothing matches.
 5. THE SYSTEM SHALL skip empty notices instead of emitting blank cards.
+6. THE SYSTEM SHALL match category keywords as whole words, never as
+   substrings: "latest" SHALL NOT count as "test", "example" SHALL
+   NOT count as "exam", and "AutoPay" SHALL NOT count as "pay".
+   *(Added in the 2 Dec judge-fix pass — see BUILD-LOG.md.)*
 
 ## Requirement 2 — Deadline extraction and IST normalisation
 
@@ -74,10 +78,20 @@ missing a submission.
    SYSTEM SHALL infer the year from the current time, rolling to
    next year when the date would otherwise be more than ~6 months
    in the past; a recent past date SHALL stay past. *(Added in the
-   1 Dec build session after Sam's real notices exposed the gap —
-   see BUILD-LOG.md.)*
+   1 Dec build session after Swarnnim's real notices exposed the
+   gap — see BUILD-LOG.md.)*
 8. WHEN a notice gives a date range (`4-6 Dec`), THE SYSTEM SHALL
    use the range end as the deadline. *(Added in the build session.)*
+9. WHEN a notice contains more than one genuine deadline, THE SYSTEM
+   SHALL keep the operative deadline on the card and SHALL surface
+   the others as secondary dates ("Also in this notice: …") in
+   every output format; dates introduced by a distractor word
+   ("Issued on", "Registered on") SHALL NOT surface. *(Added in
+   the 2 Dec judge-fix pass.)*
+10. WHEN a deadline names an explicit offset abbreviation (PST, PDT,
+    EST, EDT), THE SYSTEM SHALL apply that fixed offset in every
+    season; only the zone names PT/ET SHALL follow DST rules.
+    *(Added in the 2 Dec judge-fix pass.)*
 
 ## Requirement 3 — Urgency scoring and spooky tagging
 
@@ -93,8 +107,11 @@ deadlines are impossible to ignore.
 2. THE SYSTEM SHALL sort the board earliest-deadline-first, with unknown
    deadlines last.
 3. THE SYSTEM SHALL attach the app's spooky tag for the card's urgency
-   band, and the plain urgency word SHALL remain available alongside it
-   (spooky must never hide meaning).
+   band, and the plain urgency word with its meaning ("critical · due
+   within 24h") SHALL be shown on the card beside the tag, together
+   with a human countdown ("in 2 days", "overdue by 5h") — spooky
+   must never hide meaning. *(Countdown + on-card plain band added
+   in the 2 Dec judge-fix pass.)*
 
 ## Requirement 4 — Board rendering
 
@@ -110,6 +127,10 @@ notes, JSON for tools, and an HTML page I can open anywhere.
    notices are untrusted input.
 3. WHEN the board is empty, THE SYSTEM SHALL render an explicit
    "no notices" message instead of a blank page.
+4. THE SYSTEM SHALL show each card's audit trail: the raw text the
+   deadline was parsed from ("Parsed from: …") and any secondary
+   deadlines (REQ-2.9), in Markdown and HTML; the HTML board SHALL
+   declare a mobile viewport. *(Added in the 2 Dec judge-fix pass.)*
 
 ## Requirement 5 — Skeleton reuse contract (Skeleton Crew proof)
 
@@ -119,10 +140,12 @@ claimed.
 
 ### Acceptance criteria
 
-1. THE SYSTEM SHALL keep all parsing, scoring and rendering in the
-   skeleton; an app SHALL configure only name, tagline, category
-   keywords, next-action templates, spooky tags, section titles and
-   accent colour.
+1. THE SYSTEM SHALL keep all parsing, scoring, rendering and CLI
+   logic in the skeleton (one shared runner); an app SHALL configure
+   only name, tagline, category keywords, next-action templates,
+   spooky tags, section titles and accent colour, plus a minimal
+   entry point onto the shared runner. *(Shared runner made literal
+   in the 2 Dec judge-fix pass.)*
 2. THE SYSTEM SHALL ship two distinct applications (student deadlines;
    club/event crew) in separate folders, both running on the unmodified
    skeleton.

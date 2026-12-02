@@ -3,14 +3,15 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from .dates import IST, find_deadline
+from .dates import IST, find_deadlines
 from .extract import excerpt, extract_category, extract_source, extract_title
 from .models import BoardConfig, Notice
 from .scoring import sort_key, urgency_for
 
 
 def parse_notice(text: str, config: BoardConfig, now: datetime) -> Notice:
-    deadline, deadline_text = find_deadline(text, now)
+    found = find_deadlines(text, now)
+    deadline, deadline_text = found[0] if found else (None, "")
     category = extract_category(text, config.category_keywords)
     urgency = urgency_for(deadline, now)
     return Notice(
@@ -23,6 +24,7 @@ def parse_notice(text: str, config: BoardConfig, now: datetime) -> Notice:
         spooky_tag=config.spooky_tags.get(urgency, urgency.title()),
         excerpt=excerpt(text),
         deadline_text=deadline_text,
+        other_dates=found[1:],
     )
 
 

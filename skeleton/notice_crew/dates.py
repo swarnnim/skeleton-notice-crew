@@ -14,6 +14,15 @@ Rules (see .kiro/specs/skeleton-notice-crew/requirements.md, REQ-2):
   ~6 months in the past (a January deadline seen in December).
 - Date ranges ("4-6 Dec") resolve to the range end: the last day is
   the operative deadline.
+- Secondary deadlines are surfaced, not hidden (REQ-2.9): a notice
+  with two real deadlines ("team formation closes 6 Dec, 4:06 PM"
+  and "submissions close 6 Dec, 11:55 PM") keeps the operative one
+  as the card deadline and lists the others as other_dates. Dates
+  introduced by a distractor word ("Issued on", "Registered on")
+  are decoys and never surface.
+- Explicit zone abbreviations mean what they say (REQ-2.10):
+  PST/PDT/EST/EDT are fixed offsets; only PT/ET follow DST rules.
+  "11:00 PM PST" in July is UTC-8, not PDT.
 """
 from __future__ import annotations
 
@@ -43,7 +52,12 @@ _WEEKDAYS = {
 }
 _TZ = {
     "IST": IST, "UTC": timezone.utc, "GMT": timezone.utc,
-    "PT": _PT, "PST": _PT, "PDT": _PT, "ET": _ET, "EST": _ET, "EDT": _ET,
+    # PT/ET are zone names: DST-aware via ZoneInfo. PST/PDT/EST/EDT
+    # are explicit offset abbreviations: fixed, whatever the season.
+    "PT": _PT, "PST": timezone(timedelta(hours=-8)),
+    "PDT": timezone(timedelta(hours=-7)),
+    "ET": _ET, "EST": timezone(timedelta(hours=-5)),
+    "EDT": timezone(timedelta(hours=-4)),
 }
 
 _DEADLINE_WORDS = (
@@ -141,9 +155,28 @@ def _score(text: str, start: int, end: int) -> int:
     return score
 
 
-def find_deadline(text: str, now: datetime) -> tuple[datetime | None, str]:
-    """Return (deadline in IST, raw matched text) or (None, '')."""
-    candidates: list[tuple[int, datetime, str]] = []
+def _is_decoy(text: str, start: int) -> bool:
+    """True when a distractor word introduces this date ("Issued on
+    28 Nov", "Registered on 1 Dec"). The distractor sits immediately
+    before the date; a deadline word further away in the same notice
+    does not rescue it. Decoy dates are excluded from other_dates so
+    surfacing secondary deadlines never resurrects them."""
+    prefix = text[max(0, start - 25):start].lower()
+    return any(w in prefix for w in _DISTRACTOR_WORDS)
+
+
+def find_deadlines(text: str, now: datetime) -> list[tuple[datetime, str]]:
+    """All deadlines in a notice, operative one first (REQ-2.9).
+
+    Returns [(deadline in IST, raw matched text), ...]: element 0 is
+    the operative deadline (highest keyword score; ties: explicit
+    time beats date-only, then the latest date wins), the rest are
+    secondary deadlines in chronological order, deduped by instant.
+    Decoy dates (distractor-introduced, or scored out entirely) are
+    excluded. Relative phrases yield a single-element list. Returns
+    [] when no deadline can be found.
+    """
+    candidates: list[tuple[int, bool, datetime, str, bool]] = []
     for pat in _PATTERNS:
         for match in pat.finditer(text):
             g = match.groupdict()
@@ -168,7 +201,8 @@ def find_deadline(text: str, now: datetime) -> tuple[datetime | None, str]:
                                    g.get("h"), g.get("min"), g.get("ampm"), g.get("tz"))
             if dt:
                 candidates.append((_score(text, match.start(), match.end()),
-                                   bool(g.get("h")), dt, match.group(0).strip()))
+                                   bool(g.get("h")), dt, match.group(0).strip(),
+                                   _is_decoy(text, match.start())))
     if candidates:
         candidates.sort(key=lambda c: (c[0], c[1], c[2]), reverse=True)
         # Highest keyword score wins. Ties: a match carrying an explicit
@@ -177,7 +211,16 @@ def find_deadline(text: str, now: datetime) -> tuple[datetime | None, str]:
         # operative deadline is rarely its earliest date).
         best = candidates[0]
         if best[0] > -6:
-            return best[2], best[3]
+            ranked = [(best[2], best[3])]
+            seen = {best[2]}
+            others = []
+            for score, _has_time, dt, raw, decoy in candidates[1:]:
+                if dt in seen or decoy or score <= -6:
+                    continue
+                seen.add(dt)
+                others.append((dt, raw))
+            others.sort(key=lambda item: item[0])
+            return ranked + others
 
     for pat, offset in _RELATIVE:
         match = pat.search(text)
@@ -192,5 +235,11 @@ def find_deadline(text: str, now: datetime) -> tuple[datetime | None, str]:
             day = base + timedelta(days=int(match.group(1)))
         else:
             day = base + timedelta(days=offset)
-        return datetime.combine(day, time(23, 59), tzinfo=IST), match.group(0)
-    return None, ""
+        return [(datetime.combine(day, time(23, 59), tzinfo=IST), match.group(0))]
+    return []
+
+
+def find_deadline(text: str, now: datetime) -> tuple[datetime | None, str]:
+    """Return (operative deadline in IST, raw matched text) or (None, '')."""
+    found = find_deadlines(text, now)
+    return found[0] if found else (None, "")

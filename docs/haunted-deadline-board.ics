@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Haunted Deadline Board
 BEGIN:VEVENT
-UID:9e79026c2ff68876@skeleton-notice-crew
+UID:28c0fed1a9dd69df@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261201T200000Z
 DTEND:20261201T203000Z
@@ -13,13 +13,23 @@ SUMMARY:Kiroween free credits — request closes tonight
 DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
  t build time before the deadline.\nSource: Devpost\nCategory: hackathon\nU
  rgency: critical (THE CLOCK STRIKES MIDNIGHT)\nDeadline as written: 1 Dec 
- 12:00 PM PT\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kirow
- een 2026)
+ 12:00 PM PT\nAlso in this notice: 04 Dec 2026\, 11:59 PM IST ("4 Dec.")\nB
+ oard: Haunted Deadline Board — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:hackathon
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Kiroween free credits — request closes tonight
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Kiroween free credits — request closes tonight
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:48b42d3a9dcbd49b@skeleton-notice-crew
+UID:c92520155dfe1739@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261203T182900Z
 DTEND:20261203T185900Z
@@ -31,22 +41,42 @@ DESCRIPTION:Next action: Open the brief\, draft the outline\, and finish a
  — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:assignment
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Data Structures lab report submission
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Data Structures lab report submission
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:59e16bf3e47b1f23@skeleton-notice-crew
+UID:77dcbe2eaae4cca2@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261204T182900Z
 DTEND:20261204T185900Z
-SUMMARY:Groww SIP due — Nippon India Silver ETF
+SUMMARY:Monthly SIP due — instalment reminder
 DESCRIPTION:Next action: Pay through the official portal and save the recei
  pt screenshot.\nSource: Groww\nCategory: fee\nUrgency: soon (A COLD DRAFT 
  APPROACHES)\nDeadline as written: 4 Dec.\nBoard: Haunted Deadline Board 
  — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:fee
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Monthly SIP due — instalment reminder
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Monthly SIP due — instalment reminder
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:8746a69943e87ec9@skeleton-notice-crew
+UID:9fb31a5e2397acd0@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261204T220000Z
 DTEND:20261204T223000Z
@@ -58,9 +88,19 @@ DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
  een 2026)
 CATEGORIES:hackathon
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Kiroween 2026 hackathon submission deadline
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Kiroween 2026 hackathon submission deadline
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:52606410f8fd0fb3@skeleton-notice-crew
+UID:84810a95d13c75da@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261206T182500Z
 DTEND:20261206T185500Z
@@ -68,13 +108,24 @@ SUMMARY:Innodata AI Hackathon — prototype submission
 DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
  t build time before the deadline.\nSource: Hack2Skill\nCategory: hackathon
  \nUrgency: soon (A COLD DRAFT APPROACHES)\nDeadline as written: 6 Dec\, 11
- :55 PM IST\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kirowe
- en 2026)
+ :55 PM IST\nAlso in this notice: 06 Dec 2026\, 04:06 PM IST ("6 Dec\, 4:06
+  PM IST")\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kirowee
+ n 2026)
 CATEGORIES:hackathon
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Innodata AI Hackathon — prototype submission
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Innodata AI Hackathon — prototype submission
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:39d4c4b130cc76da@skeleton-notice-crew
+UID:28430751b0218dac@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261206T182900Z
 DTEND:20261206T185900Z
@@ -85,22 +136,43 @@ DESCRIPTION:Next action: Confirm registration\, pick the track\, and protec
  ST\nBoard: Haunted Deadline Board — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:hackathon
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Homingo Hack Days hackathon — submission window
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Homingo Hack Days hackathon — submission window
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:56952955971fc807@skeleton-notice-crew
+UID:4e1f8d8d1b9fceed@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261208T182900Z
 DTEND:20261208T185900Z
 SUMMARY:End-semester exam timetable released
 DESCRIPTION:Next action: Block revision time today\; list topics and start 
  with the weakest one.\nSource: Examination cell\nCategory: exam\nUrgency: 
- later (RESTING IN THE CRYPT)\nDeadline as written: 8 Dec 2026\nBoard: Haun
- ted Deadline Board — Skeleton Notice Crew (Kiroween 2026)
+ later (RESTING IN THE CRYPT)\nDeadline as written: 8 Dec 2026\nAlso in thi
+ s notice: 12 Dec 2026\, 11:59 PM IST ("12 Dec 2026")\nBoard: Haunted Deadl
+ ine Board — Skeleton Notice Crew (Kiroween 2026)
 CATEGORIES:exam
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:End-semester exam timetable released
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:End-semester exam timetable released
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c3a9fbbf083d757f@skeleton-notice-crew
+UID:2cf7b4de99bd0882@skeleton-notice-crew
 DTSTAMP:20261201T153000Z
 DTSTART:20261220T182900Z
 DTEND:20261220T185900Z
@@ -112,5 +184,15 @@ DESCRIPTION:Next action: Complete the registration form now — do not leav
  Kiroween 2026)
 CATEGORIES:registration
 STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:AWS Student AI Bootcamp registration
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:AWS Student AI Bootcamp registration
+END:VALARM
 END:VEVENT
 END:VCALENDAR

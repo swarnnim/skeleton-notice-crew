@@ -1,4 +1,4 @@
-"""iCalendar (.ics) export and round-trip parsing (ICS-1…ICS-5).
+"""iCalendar (.ics) export and round-trip parsing (ICS-1…ICS-6).
 
 Spec: .kiro/specs/ics-calendar-export/. Deadlines are stored in IST;
 the wire format is UTC so every calendar app renders the right local
@@ -78,8 +78,30 @@ def _parse_stamp(value: str) -> datetime:
 
 
 def _uid(notice: Notice, config: BoardConfig) -> str:
-    seed = f"{config.name}|{notice.title}|{notice.deadline.isoformat()}"
+    # Seed includes source + raw deadline text so two distinct notices
+    # that share a title and deadline instant do not merge into one
+    # calendar event on re-import.
+    seed = (f"{config.name}|{notice.title}|{notice.source}|"
+            f"{notice.deadline_text}|{notice.deadline.isoformat()}")
     return hashlib.sha1(seed.encode("utf-8")).hexdigest()[:16] + "@skeleton-notice-crew"
+
+
+def _alarm_lines(notice: Notice) -> list[str]:
+    """Two reminders per event: 1 day and 1 hour before (ICS-6).
+
+    Without alarms an imported deadline only "fires" at the deadline
+    instant itself — too late to act on.
+    """
+    lines = []
+    for trigger in ("-P1D", "-PT1H"):
+        lines.extend([
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            f"TRIGGER:{trigger}",
+            f"DESCRIPTION:{escape_text(notice.title)}",
+            "END:VALARM",
+        ])
+    return lines
 
 
 def card_slug(title: str) -> str:
@@ -89,14 +111,21 @@ def card_slug(title: str) -> str:
 
 
 def _event_lines(notice: Notice, config: BoardConfig, now: datetime) -> list[str]:
-    description = "\n".join([
+    description_lines = [
         f"Next action: {notice.next_action}",
         f"Source: {notice.source}",
         f"Category: {notice.category}",
         f"Urgency: {notice.urgency} ({notice.spooky_tag})",
         f"Deadline as written: {notice.deadline_text or 'n/a'}",
-        f"Board: {config.name} — Skeleton Notice Crew (Kiroween 2026)",
-    ])
+    ]
+    if notice.other_dates:
+        also = "; ".join(
+            f'{dt.strftime("%d %b %Y, %I:%M %p IST")} ("{raw}")'
+            for dt, raw in notice.other_dates)
+        description_lines.append(f"Also in this notice: {also}")
+    description_lines.append(
+        f"Board: {config.name} — Skeleton Notice Crew (Kiroween 2026)")
+    description = "\n".join(description_lines)
     return [
         "BEGIN:VEVENT",
         f"UID:{_uid(notice, config)}",
@@ -107,6 +136,7 @@ def _event_lines(notice: Notice, config: BoardConfig, now: datetime) -> list[str
         f"DESCRIPTION:{escape_text(description)}",
         f"CATEGORIES:{escape_text(notice.category)}",
         "STATUS:CONFIRMED",
+        *_alarm_lines(notice),
         "END:VEVENT",
     ]
 
@@ -158,15 +188,24 @@ def parse_ics(text: str) -> list[dict]:
     unfolded = text.replace("\r\n ", "").replace("\n ", "")
     events: list[dict] = []
     current: dict | None = None
+    in_alarm = False
     for raw in unfolded.replace("\r\n", "\n").split("\n"):
         line = raw.strip()
         if line == "BEGIN:VEVENT":
             current = {}
+            in_alarm = False
         elif line == "END:VEVENT":
             if current is not None:
                 events.append(current)
             current = None
-        elif current is not None and ":" in line:
+            in_alarm = False
+        elif line == "BEGIN:VALARM":
+            # Alarm sub-components carry their own DESCRIPTION; it must
+            # not overwrite the event description during round-trip.
+            in_alarm = True
+        elif line == "END:VALARM":
+            in_alarm = False
+        elif current is not None and not in_alarm and ":" in line:
             name, value = line.split(":", 1)
             name = name.split(";", 1)[0].upper()
             if name == "UID":

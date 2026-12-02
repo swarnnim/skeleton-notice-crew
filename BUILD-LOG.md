@@ -2,9 +2,10 @@
 
 This file exists so the Devpost Kiro write-up can be exact. It records
 what the starter contained, what the 1 Dec 2026 build session added,
-what the tests caught, and what remains for Sam's own Kiro IDE
-session. Nothing here is inflated: if it says "verified", a command
-was run and its output checked.
+what the 2 Dec judge-fix pass changed, what the tests caught, and
+what remains for Swarnnim's own Kiro session. Nothing here is
+inflated: if it says "verified", a command was run and its output
+checked.
 
 ## The starter (commit `187611a`, 1 Dec 2026)
 
@@ -27,9 +28,9 @@ Built earlier the same day, inside the Kiroween submission period:
 Tests went **33 → 73**, all green at every step below. Every
 behaviour change landed tests-first.
 
-### Task 15 first (it drove the rest): Sam's real notices
+### Task 15 first (it drove the rest): Swarnnim's real notices
 
-Added samples 05–08 to the student board from Sam's actual December
+Added samples 05–08 to the student board from Swarnnim's actual December
 deadlines: Innodata submission, Homingo submission window, Kiroween
 credit request, Groww SIP. Probing the starter parser with them
 exposed real misses, each fixed tests-first:
@@ -105,14 +106,70 @@ log, and the rule that `docs/` is generated, never hand-edited.
 `demo.py` now also regenerates `docs/`: landing page + both board
 pages + both `.ics` downloads, with the live test count. Exact
 GitHub Pages steps are in `DEVPOST-CHECKLIST.md`. `docs/` is
-committed; nothing was pushed (GitHub sign-in pending).
+committed; the repo and Pages site went live on 2 Dec.
 
-## What remains for Sam's Kiro IDE session (hands-on evidence)
+## The judge-fix pass (2 Dec 2026, tasks 20–27)
 
-The build session above was executed with the spec workflow and
+A strict-judge review of the shipped pack found eleven issues; all
+were fixed tests-first. Tests went **73 → 81**, green before and
+after (verified: `Ran 81 tests ... OK`, plus a clean-clone run).
+
+1. **"Config-only apps" was not literally true.** Both apps carried
+   a duplicated ~55-line `main()`. The runner moved into the
+   skeleton (`notice_crew/cli.py`); each app is now config plus a
+   three-line entry point, and a test asserts both apps share the
+   one `run_app` and contain no CLI logic.
+2. **Secondary deadlines were silently hidden.** The Innodata
+   notice's team-formation close (6 Dec 16:06 IST) sat behind the
+   submission close (23:55); the credits notice hid its 4 Dec
+   redeem-by date. `find_deadlines` now returns every genuine
+   deadline; cards render the extras as "Also in this notice: …"
+   in Markdown, HTML, JSON and the `.ics` description. Decoy dates
+   ("Issued on", "Registered on") are excluded by a
+   distractor-prefix check, so surfacing never resurrects them
+   (REQ-2.9).
+3. **Category matching had substring false positives.** "latest
+   example circular" classified as an exam ("test" in "latest",
+   "exam" in "example"). Keywords now match whole words only
+   (REQ-1.6). The fix exposed a masked vocabulary gap: the SIP
+   sample had been classifying as `fee` only because "pay" fired
+   inside "AutoPay"; "sip" and "instalment" are now explicit fee
+   keywords in app config.
+4. **Explicit PST converted with DST rules.** `PST` mapped to
+   `ZoneInfo("America/Los_Angeles")`, so "11:00 PM PST" in July
+   converted as PDT — one hour wrong. The mirror image of the
+   oracle bug PBT caught in the build session; this time the parser
+   had it. PST/PDT/EST/EDT are fixed offsets now; PT/ET stay
+   DST-aware (REQ-2.10).
+5. **Cards now carry their audit trail:** plain urgency chip
+   ("critical · due within 24h"), a human countdown ("in 12h",
+   "overdue by 5h"), "Parsed from: …" with the raw deadline text,
+   secondary dates, and a mobile viewport on the HTML board.
+6. **Calendar events remind in time:** two `VALARM`s per event
+   (-1 day, -1 hour); UIDs seed on source + raw deadline text so
+   same-title/same-deadline notices no longer merge on re-import;
+   the round-trip parser skips `VALARM` blocks (ICS-6).
+7. **Naive `--now` means IST** on any machine (it previously
+   inherited the judge machine's local timezone); the `Z` suffix is
+   accepted on all supported Pythons.
+8. **Public-name and privacy sweep:** generated pages say
+   "Swarnnim's" (the next `demo.py` run would have reverted the
+   landing page to "Sam's"); the SIP sample's amount and fund are
+   redacted, disclosed in the sample itself; board footer and
+   README Kiro framing now state the pre-session truth (spec
+   workflow followed, runner verified outside Kiro, hands-on
+   session pending).
+9. **Spec truthfulness:** tasks 11–14 split into done (build
+   session, outside Kiro) and pending (Swarnnim, in Kiro)
+   sub-items; new criteria REQ-1.6, REQ-2.9, REQ-2.10, REQ-4.4 and
+   ICS-6 record the fixes.
+
+## What remains for Swarnnim's Kiro session (hands-on evidence)
+
+The sessions above were executed with the spec workflow and
 verified by running everything, but the Devpost write-up should
-also reflect Sam driving Kiro himself. Concretely, in Kiro (IDE,
-CLI or Web) with this repo open:
+also reflect Swarnnim driving Kiro himself. Concretely, in Kiro
+(IDE, CLI or Web) with this repo open:
 
 1. **Steering:** run steering generation/refresh; diff against
    `.kiro/steering/`; keep whichever wording is better and note one
@@ -132,9 +189,10 @@ CLI or Web) with this repo open:
    ask Kiro to add one more property (e.g. excerpt length bound)
    and record the result.
 5. **One small Kiro-built change** to have genuine in-IDE build
-   evidence (suggested: a `--format` flag on the app CLIs, or a
-   "days remaining" line on HTML cards) — spec it in Kiro first,
-   keep the suite green, commit separately so the history shows it.
+   evidence (suggested: a `--format` flag on the shared runner —
+   the countdown line was already shipped by the judge-fix pass, so
+   do not duplicate it) — spec it in Kiro first, keep the suite
+   green, commit separately so the history shows it.
 6. Screenshot/record the hook firing for the demo video
    (`demo-video-script.md` 2:10–2:40 segment).
 

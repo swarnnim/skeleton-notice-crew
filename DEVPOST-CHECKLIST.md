@@ -44,8 +44,11 @@ boards + both `.ics` downloads; regenerate any time with
 ## Devpost form
 
 - [ ] Category: **Skeleton Crew**.
-- [ ] Bonus prizes opted in: **Best Student Project** (provide LinkedIn
-      profile, student email, year + degree, school name — PDEU;
+- [ ] Bonus prizes opted in: **Best Student Project** (LinkedIn
+      https://www.linkedin.com/in/swarnnim-agnihotri-91b1753aa/,
+      student email samrock9589@gmail.com, Diploma in Computer
+      Engineering, expected graduation April 2028, Pandit Deendayal
+      Energy University;
       enrollment proof ready if asked), **Best Demo** (automatic).
       Optional: Bonus Blog Prize (blog URL), Social Blitz (post URL
       beginning with #KiroweenHackathon26).
@@ -55,7 +58,7 @@ boards + both `.ics` downloads; regenerate any time with
       traps), the skeleton, the two apps, deadline intelligence
       (formats incl. year-less dates + ranges, distractor rejection,
       IST normalisation), urgency bands + spooky tags, `.ics`
-      calendar export, zero-cost/offline, test count (73).
+      calendar export, zero-cost/offline, test count (81).
 - [ ] GitHub repo URL + working-app URL pasted and re-opened to verify.
 
 ## Kiro write-up (judges score this — be specific and truthful)
@@ -76,13 +79,14 @@ boards + both `.ics` downloads; regenerate any time with
 - [ ] MCP / powers / custom agents: only claim what was actually used.
 - [ ] Honest split: starter skeleton (1 Dec) vs build-session work
       (`.ics` export, year-less dates, PBT, hook runner, real-notice
-      samples) vs Sam's Kiro IDE session — `BUILD-LOG.md` has the
+      samples) vs Swarnnim's Kiro session — `BUILD-LOG.md` has the
       exact split; judges reward candour over inflation.
 
 ## Demo video (< 3:00, public YouTube)
 
-- [ ] Follows `demo-video-script.md`; shows the project working
-      end-to-end on this machine.
+- [ ] Follows `demo-video-script.md` with `VIDEO-FIXES.md` applied
+      (hook narration, 81 tests, Kiro hook clip); shows the project
+      working end-to-end on this machine.
 - [ ] No third-party trademarks/copyrighted music without permission.
 - [ ] Uploaded public; link re-opened and verified before submitting.
 
