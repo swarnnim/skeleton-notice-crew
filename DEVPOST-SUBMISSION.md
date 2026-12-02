@@ -2,8 +2,8 @@
 
 > **How to use this file:** paste each block below into the matching
 > Devpost field. The GitHub repo and Pages links below are live
-> (verify each signed-out before pasting); replace `{{VIDEO_URL}}`
-> after the public upload. One block in "How I built it" is marked
+> (verify each signed-out before pasting); the public video is live at
+> https://youtu.be/YC9H_F_tiig (published 2 Dec 2026). One block in "How I built it" is marked
 > **[UPDATE AFTER KIRO SESSION]** — swap in the bracketed sentences
 > (and the "Built with" line) only after Swarnnim's hands-on Kiro
 > session has actually happened; until then the draft states
@@ -413,7 +413,7 @@ property-based testing) -->
 - **Public GitHub repository:** https://github.com/swarnnim/skeleton-notice-crew
 - **Working app (both boards + `.ics` downloads, no login):**
   https://swarnnim.github.io/skeleton-notice-crew/
-- **Demo video (< 3:00, public):** {{VIDEO_URL}}
+- **Demo video (< 3:00, public):** https://youtu.be/YC9H_F_tiig
 
 Run it locally with no dependencies beyond Python 3.11+:
 
@@ -522,7 +522,7 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
       secondary-deadline + audit-trail shots) and re-export.
 - [ ] Upload **public** on YouTube; re-open the link signed out and
       confirm it plays.
-- [ ] Fill in `{{VIDEO_URL}}` above.
+- [ ] Fill in `https://youtu.be/YC9H_F_tiig` above.
 
 ### 5. Devpost form
 
