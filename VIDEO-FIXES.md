@@ -1,12 +1,35 @@
 # Demo video — fixes needed before upload
 
-`demo-video.mp4` (2:19, 1280×720) was produced from
-`demo-video-script.md` with Kokoro narration over programmatically
-rendered stills of genuine output. It is **not** re-rendered by the
-2 Dec judge-fix pass; the changes below are applied when the video
-is re-exported after Swarnnim's hands-on Kiro session (the hook
-clip depends on that session). Do not upload the current cut
-unchanged: item 1 overclaims, item 2 is stale.
+`demo-video.mp4` was **re-rendered on 2 Dec 2026** (new cut: 2:04,
+1280×720, H.264 + AAC, Kokoro af_heart, sentence-timed captions)
+from `demo-video-script.md` over stills rendered from real captured
+runs of the fixed code (81 tests). Applied in that re-render:
+
+- **Item 1 — applied via the truthful fallback.** The narration no
+  longer claims the hook fired in Kiro: "The test runner verifies
+  all 81 tests; the Kiro hook definition wraps it on save. Verified
+  green — and red when a test breaks. Recreating it through Kiro's
+  Agent Hooks UI is my named pre-submission step." The red capture
+  was taken in a scratch copy with one assertion broken (shipped
+  code untouched; the frame says so). **Still pending:** if
+  Swarnnim's Kiro session records the hook firing, splice that clip
+  into the 1:28–1:54 segment and switch to the post-session
+  narration below before upload.
+- **Item 2 — applied.** Terminal still re-captured from a real
+  `python3 .kiro/hooks/run-tests.py` run: `[hook] tests green (Ran
+  81 tests …)`; 81 used in narration and on screen.
+- **Item 3 — applied.** Side-by-side still re-captured from the
+  current `app.py` files (BoardConfig + shared `run_app` import +
+  three-line entry), with the enforcing test line shown.
+- **Item 4 — applied.** Innodata zoom shows "Also in this notice:
+  06 Dec 2026, 04:06 PM IST" and the "Parsed from" audit line with
+  the narration addition; the calendar beat shows the real
+  `TRIGGER:-P1D` / `TRIGGER:-PT1H` reminders.
+- **Item 5 — applied via the fallback.** Closing line is "Built
+  spec-first for Kiroween 2026, by Swarnnim Agnihotri." Switch to
+  "Built with Kiro…" only after the Kiro session has happened.
+
+The original fix list is kept below for the record.
 
 ## 1. Hook narration — present tense for a hook that has not fired in Kiro (MUST FIX)
 

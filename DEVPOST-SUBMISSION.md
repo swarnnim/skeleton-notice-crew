@@ -526,7 +526,18 @@ Complete in this order; submit before **5 Dec 2026, 03:30 IST**.
 
 ### 5. Devpost form
 
-- [ ] Category: **Skeleton Crew**.
+- [x] Draft FILLED + saved 2 Dec 16:27 IST (3 of 5 steps complete;
+      Project details incomplete only because video + gallery are
+      empty). All sections pasted under the standard headings;
+      Built-with tags set; Try-it-out links verified. Two fields
+      the form required were drafted from "How I built it" (main
+      technology requirement; pre-existing code disclosure —
+      starter commit 187611a on 1 Dec, 33→81 tests). Defaults set
+      for Sam to verify: Kiroween 2025 registered = No, Submitter
+      Type = Individual, AWS employee = No, survey answers
+      "Significantly" / "Very likely". Gallery: upload 2 board
+      frames extracted from the final re-rendered video.
+- [ ] Category: **Skeleton Crew** (set in draft — verify).
 - [ ] Bonus prizes: **Best Student Project** opted in — fill the
       student fields: LinkedIn
       https://www.linkedin.com/in/swarnnim-agnihotri-91b1753aa/ ·
